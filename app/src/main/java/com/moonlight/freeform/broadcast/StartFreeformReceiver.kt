@@ -10,9 +10,7 @@ import android.util.Log
 import com.moonlight.freeform.R
 import com.moonlight.freeform.app.MiFreeform
 import com.moonlight.freeform.service.ForegroundService
-import com.moonlight.freeform.ui.freeform.FreeformConfig
-import com.moonlight.freeform.ui.freeform.FreeformHelper
-import com.moonlight.freeform.ui.freeform.FreeformView
+import com.moonlight.freeform.ui.freeform.NativeFreeform
 import com.moonlight.freeform.utils.DiagnosticsLog
 
 /**
@@ -43,7 +41,7 @@ class StartFreeformReceiver : BroadcastReceiver() {
             return
         }
 
-        // Static + runtime double registration: the two deliveries must be merged into one handling, otherwise two virtual displays would be created.
+        // Static + runtime double registration: the two deliveries must be merged into one handling, otherwise the app would be opened twice.
         val key = "$packageName/$activityName/$userId"
         synchronized(COMPONENT_LOCK) {
             val now = SystemClock.uptimeMillis()
@@ -78,7 +76,7 @@ class StartFreeformReceiver : BroadcastReceiver() {
      *
      * [MiFreeform] registers a sticky binderReceivedListener in Application.onCreate,
      * which asynchronously calls bindUserService; on a cold start this takes anywhere from tens of ms to seconds.
-     * If we directly `new FreeformView`, its init judges "not bound" and only pops a Toast—again a silent failure.
+     * The window is opened only after that, so that the shell is there to start the app and size its window.
      *
      * We initiate binding only once: when Shizuku's binder arrives, that sticky listener calls bindUserService itself,
      * so this method only needs to poll pingBinder. Previously it re-sent initShizuku() every 200ms,
@@ -92,7 +90,7 @@ class StartFreeformReceiver : BroadcastReceiver() {
             return
         }
         if (waitedMs >= BIND_TIMEOUT_MS) {
-            // Still not ready at the deadline: let FreeformView's not-bound branch handle it (it logs and hints that Shizuku isn't running);
+            // Still not ready at the deadline: NativeFreeform can still try to open the app without Shizuku;
             // here we only add a "we really did wait" record, to distinguish "broadcast never received" from "received but couldn't start".
             Log.w(TAG, "control_service_timeout waited=${waitedMs}ms pkg=$packageName")
             DiagnosticsLog.recordRes(context, "receiver_bind_timeout", R.string.diag_receiver_bind_timeout, packageName)
@@ -106,18 +104,7 @@ class StartFreeformReceiver : BroadcastReceiver() {
     }
 
     private fun createFreeform(context: Context, packageName: String, activityName: String, userId: Int) {
-        // When the app already has a freeform, destroy the old instance first
-        FreeformHelper.destroyExistingFreeform(packageName, userId)
-
-        FreeformView(
-            FreeformConfig(
-                useCustomConfig = false,
-                packageName = packageName,
-                activityName = activityName,
-                userId = userId
-            ),
-            context
-        )
+        NativeFreeform.open(context, packageName, activityName, userId, fromBackground = true)
     }
 
     companion object {

@@ -34,13 +34,13 @@ android {
     compileSdk 32
 
     defaultConfig {
-        // Application package name (applicationId): com.mifreeform.freeform.
+        // Application package name (applicationId): com.mifreeform.freeform.bebas, so it installs next to the original.
         // The Java/Kotlin code namespace stays com.moonlight.freeform
         // (the source directory, R/BuildConfig, the class names in xposed_init, and the fully-qualified custom View
         // class names in layouts are all based on namespace; keeping them avoids a large-scale change).
         // Note: places that match by applicationId (such as packageNames in accessibility_config.xml)
         // must stay in sync with this value.
-        applicationId "com.mifreeform.freeform"
+        applicationId "com.mifreeform.freeform.bebas"
         minSdk 27
         targetSdk 32
         // versionCode must increase with features; otherwise, when it equals an already-installed version with the

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="native_restart_once">Jendela mengambang sudah aktif. Restart HP sekali dulu.</string>
+    <string name="native_enable_manually">Nyalakan opsi jendela bebas dan paksa ukuran, lalu restart HP.</string>
+    <string name="native_resizable_off">Opsi paksa ukuran masih mati, sebagian app terbuka penuh.</string>
+    <string name="native_open_failed">Gagal membuka %1$s dalam jendela</string>
+    <string name="native_no_tutorial">Versi ini tidak perlu latihan jendela.</string>
+</resources>

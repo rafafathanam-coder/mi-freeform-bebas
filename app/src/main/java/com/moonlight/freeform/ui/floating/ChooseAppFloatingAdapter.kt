@@ -137,17 +137,7 @@ class ChooseAppFloatingAdapter(
                     } catch (e: PackageManager.NameNotFoundException) {}
                 }
                 holder.click.setOnClickListener {
-                    // When the app already has a freeform, destroy the old instance first to avoid two windows or an orphan floating ball
-                    FreeformHelper.destroyExistingFreeform(packageName, entity.userId)
-
-                    FreeformView(
-                        FreeformConfig(
-                            packageName = packageName,
-                            activityName = cached?.activityName ?: findLaunchActivity(packageName),
-                            userId = entity.userId
-                        ),
-                        context
-                    )
+                    NativeFreeform.open(context, packageName, cached?.activityName ?: findLaunchActivity(packageName), entity.userId)
                     callback.onClick()
                 }
                 // Long-press to enter the sorting screen

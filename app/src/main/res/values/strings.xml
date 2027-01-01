@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mi-Freeform</string>
+    <string name="app_name">Mi-Freeform Bebas</string>
     <string name="warn">Warn</string>
     <string name="done">Done</string>
     <string name="cancel">Cancel</string>
@@ -224,4 +224,10 @@
     <!-- The intro titles shown after tapping the three top status cards (the body text reuses xposed_permission_intro / home_accessibility_warn_message / shizuku_card_message_*) -->
     <string name="xposed_card_title">About Xposed</string>
     <string name="accessibility_card_title">About the accessibility service</string>
+    <!-- Android's own freeform windows (NativeFreeform) -->
+    <string name="native_restart_once">Freeform windows are on. Restart your phone once.</string>
+    <string name="native_enable_manually">Turn on freeform windows and force resizable, then restart.</string>
+    <string name="native_resizable_off">Force resizable is off, so some apps open full screen.</string>
+    <string name="native_open_failed">Could not open %1$s in a window</string>
+    <string name="native_no_tutorial">No practice window needed in this version.</string>
 </resources>

@@ -9,9 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.IBinder
 import com.moonlight.freeform.app.MiFreeform
-import com.moonlight.freeform.ui.freeform.FreeformConfig
-import com.moonlight.freeform.ui.freeform.FreeformHelper
-import com.moonlight.freeform.ui.freeform.FreeformView
+import com.moonlight.freeform.ui.freeform.NativeFreeform
 import java.lang.reflect.Method
 
 /**
@@ -51,18 +49,7 @@ class NotificationIntentService : Service() {
                 }
             }
             val sp = getSharedPreferences(MiFreeform.APP_SETTINGS_NAME, Context.MODE_PRIVATE)
-            // If the same app already has a freeform, destroy the old instance first
-            targetPackage?.let { FreeformHelper.destroyExistingFreeform(it, targetUserId ?: 0) }
-
-            FreeformView(
-                FreeformConfig(
-                    packageName = targetPackage,
-                    activityName = activityName,
-                    userId = targetUserId,
-                    maxHeight = FreeformHelper.getDefaultHeight(this)
-                ),
-                this
-            )
+            NativeFreeform.open(this, targetPackage, activityName, targetUserId, fromBackground = true)
             stopSelf()
         } catch (e: PackageManager.NameNotFoundException) {
             stopSelf()

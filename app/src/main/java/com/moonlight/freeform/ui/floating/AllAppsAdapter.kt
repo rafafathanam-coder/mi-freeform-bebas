@@ -15,9 +15,7 @@ import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
 import com.github.promeg.pinyinhelper.Pinyin
 import com.moonlight.freeform.R
 import com.moonlight.freeform.systemapi.UserHandle
-import com.moonlight.freeform.ui.freeform.FreeformConfig
-import com.moonlight.freeform.ui.freeform.FreeformHelper
-import com.moonlight.freeform.ui.freeform.FreeformView
+import com.moonlight.freeform.ui.freeform.NativeFreeform
 import java.lang.reflect.Method
 import kotlin.collections.ArrayList
 
@@ -64,18 +62,7 @@ class AllAppsAdapter(
             holder.click.setOnClickListener {
                 val userId = UserHandle.getUserId(allAppsList[position].user, allAppsList[position].applicationInfo.uid)
 
-                // If the same app already has a freeform (foreground or collapsed), fully destroy the old instance first,
-                // otherwise you get two freeforms, or an orphan ball that neither responds to taps nor shows any content.
-                FreeformHelper.destroyExistingFreeform(packageName, userId)
-
-                FreeformView(
-                    FreeformConfig(
-                        packageName = packageName,
-                        activityName = activityName,
-                        userId = userId
-                    ),
-                    context
-                )
+                NativeFreeform.open(context, packageName, activityName, userId)
                 callback.onClick()
             }
         } catch (e: PackageManager.NameNotFoundException) {}

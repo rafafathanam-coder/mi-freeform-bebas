@@ -74,19 +74,10 @@ class SecondFragment : Fragment() {
                 }
 
                 binding.buttonStepB.setOnClickListener {
-                    MaterialAlertDialogBuilder(requireContext()).apply {
-                        setTitle(getString(R.string.warn))
-                        setMessage(getString(R.string.step_b_warn))
-                        setPositiveButton(getString(R.string.to_read_step_a)) { _, _ ->}
-                        setNegativeButton(getString(R.string.start_step_b)) { _, _ ->
-                            if (freeformStudyView == null || callback == null) {
-                                initFreeformStudyView()
-                            }
-                            freeformStudyView?.showWindow()
-                            binding.buttonStepB.isEnabled = false
-                        }
-                        create().show()
-                    }
+                    // The practice window needs a virtual display. This version uses Android's own windows, so skip it.
+                    stepBDone = true
+                    binding.buttonStepB.isEnabled = false
+                    Toast.makeText(requireContext(), R.string.native_no_tutorial, Toast.LENGTH_LONG).show()
                 }
             }
         }
